@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pemesanan | Payung Teduh Photo Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+
+  <body class="bg-secondary">
+    <!--Navbar-->
+      <nav class="navbar navbar-expand-lg bg-light py-3">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="./acc/payung teduh (2).png" alt="Logo" width="30" height="30" 
+          class="d-inline-block align-text-top rounded">
+          <span class="fw-bold text-dark">Payung Teduh Studio</span>
+        </a>
+        <button class="navbar-toggler bg-white shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto d-flex gap-4 text-center pt-lg-0 pt-4">
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#service">Service Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#katalog">Katalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#price">Price List</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark" href="#location">Location</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5" data-aos="flip-left" data-aos-duration="1500">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+
+          <div class="cards bg-white shadow p-4">
+            <h3 class="text-center mb-3"><b>Form Pemesanan</b></h3>
+            <p class="text-center text-muted">
+              Silakan isi form di bawah untuk melakukan pemesanan
+            </p>
+
+            <!-- FORM -->
+            <form id="orderForm"
+              action="https://formspree.io/f/xxxxxxx"
+              method="POST">
+
+              <input type="text" name="nama"
+                class="form-control mb-3"
+                placeholder="Nama Lengkap" required>
+
+              <input type="email" name="email"
+                class="form-control mb-3"
+                placeholder="Email Aktif" required>
+
+              <input type="text" name="nohp"
+                class="form-control mb-3"
+                placeholder="Nomor WhatsApp" required>
+
+              <select name="paket"
+                class="form-select mb-3" required>
+                <option value="">Pilih Paket</option>
+                <option>Paket Minimalist Potrait</option>
+                <option>Paket Graduation Story</option>
+                <option>Paket Eternal Love</option>
+                <option>Paket Family Warmth</option>
+                <option>Paket Corporate Professional</option>
+              </select>
+
+              <input type="date" name="tanggal"
+                class="form-control mb-3" required>
+
+              <textarea name="catatan"
+                class="form-control mb-3"
+                placeholder="Catatan tambahan (opsional)"
+                rows="3"></textarea>
+
+              <button type="submit" class="btn btn-warning w-100 rounded py-2">
+                Kirim Pesanan
+              </button>
+            </form>
+          </div>  
+        </div>    
+      </div>      
+    </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+      const form = document.getElementById('orderForm');
+
+      form.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          // 1. Ambil data dari inputan form
+          const nama = form.nama.value;
+          const email = form.email.value;
+          const nohp = form.nohp.value;
+          const paket = form.paket.value;
+          const tanggal = form.tanggal.value;
+          const catatan = form.catatan.value || "-";
+
+          // 2. Format pesan WhatsApp (Gunakan %0A untuk baris baru)
+          const nomorWA = "628xxxxxxxxxx"; // <--- GANTI dengan nomor WA kamu (awali 628...)
+          const pesan = `Halo Payung Teduh Studio,%0A%0A` +
+                        `Ada pesanan baru melalui website:%0A` +
+                        `----------------------------------%0A` +
+                        `*Nama:* ${nama}%0A` +
+                        `*Email:* ${email}%0A` +
+                        `*No WhatsApp:* ${nohp}%0A` +
+                        `*Paket:* ${paket}%0A` +
+                        `*Tanggal:* ${tanggal}%0A` +
+                        `*Catatan:* ${catatan}%0A` +
+                        `----------------------------------%0A` +
+                        `Mohon segera dikonfirmasi. Terima kasih!`;
+
+          // 3. Munculkan Notifikasi Terlebih Dahulu
+          Swal.fire({
+              title: "Pesanan Terkirim!",
+              text: "Anda akan diarahkan ke WhatsApp untuk konfirmasi pesanan.",
+              icon: "success",
+              confirmButtonColor: "#4a4a4a",
+              confirmButtonText: "Lanjutkan ke WhatsApp"
+          }).then((result) => {
+              if (result.isConfirmed) {
+                  // 4. Buka URL WhatsApp otomatis
+                  window.open(`https://wa.me/${'081521518474'}?text=${pesan}`, '_blank');
+                  
+                  // Reset form setelah kirim
+                  form.reset();
+              }
+          });
+      });
+  </script>
+  <footer class="bg-dark text-white text-center py-4">
+        <h5>© 2026 Payung Teduh Studio</h5>
+  </footer>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    // Inisialisasi AOS
+    AOS.init({
+      duration: 1000, // Durasi animasi (1 detik)
+      once: true,     // Animasi hanya berjalan sekali saat di-scroll
+    });
+  </script>
+  <script>
+    window.onload = function() {
+        // Mengambil data paket dari LocalStorage
+        const paket = localStorage.getItem('paketTerpilih');
+        
+        if (paket) {
+            const selectPaket = document.querySelector('select[name="paket"]');
+            
+            // Loop melalui semua opsi untuk mencocokkan teksnya
+            for (let i = 0; i < selectPaket.options.length; i++) {
+                if (selectPaket.options[i].text === paket) {
+                    selectPaket.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            // Hapus data setelah digunakan agar tidak tersimpan terus-menerus
+            localStorage.removeItem('paketTerpilih');
+        }
+    }
+  </script>
+</html>
